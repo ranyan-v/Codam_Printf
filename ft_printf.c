@@ -12,28 +12,38 @@
 
 #include "ft_printf.h"
 
+int	ft_print_inselector(char letter)
+{
+	if (letter == 'c' || letter == 's' || letter == 'p'
+		|| letter == 'd' || letter == 'i' || letter == 'u'
+		|| letter == 'x' || letter == 'X' || letter == '%')
+		return (1);
+	return (0);
+}
+
 int	ft_printf(const char *type, ...)
 {
 	va_list	ap;
 	int		count;
 
-	va_start(ap, type);
 	if (!type)
 		return (-1);
+	va_start(ap, type);
 	count = 0;
 	while (*type)
 	{
-		if (*type == '%' && (*(type + 1) == 'c' || *(type + 1) == 's'
-				|| *(type + 1) == 'p' || *(type + 1) == 'd'
-				|| *(type + 1) == 'i' || *(type + 1) == 'u'
-				|| *(type + 1) == 'x' || *(type + 1) == 'X'
-				|| *(type + 1) == '%'))
+		if (*type == '%')
 		{
 			type++;
-			count = count + (int)ft_print_selector(*type, ap);
+			if (*type == '\0')
+				break;
+			if (ft_print_inselector(*type))
+				count += ft_print_selector(*type, ap);
+			else
+				count += ft_print_char('%') + ft_print_char(*type);
 		}
 		else
-			count = count + (int)ft_print_char(*type);
+			count += ft_print_char(*type);
 		type++;
 	}
 	va_end (ap);
