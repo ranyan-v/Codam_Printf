@@ -6,14 +6,14 @@
 /*   By: rayan <rayan@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 15:45:49 by rayan             #+#    #+#             */
-/*   Updated: 2025/11/19 17:37:31 by rayan            ###   ########.fr       */
+/*   Updated: 2025/12/11 16:20:30 by rayan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
-# include <unistd.h>
 # include <stdarg.h>
+# include <unistd.h>
 
 int	ft_printf(const char *type, ...);
 int	ft_print_selector(char type, va_list ap);

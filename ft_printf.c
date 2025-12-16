@@ -6,7 +6,7 @@
 /*   By: rayan <rayan@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 15:49:15 by rayan             #+#    #+#             */
-/*   Updated: 2025/12/02 18:12:16 by rayan            ###   ########.fr       */
+/*   Updated: 2025/12/11 16:23:18 by rayan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	ft_printf(const char *type, ...)
 		{
 			type++;
 			if (*type == '\0')
-				break;
+				break ;
 			if (ft_print_inselector(*type))
 				count += ft_print_selector(*type, ap);
 			else
